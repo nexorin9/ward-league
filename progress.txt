@@ -1,0 +1,38 @@
+
+## 2026-05-26 - Tasks 15, 16, 17, 18, 19, 20, 21: Frontend pages, ASCII visualizer, cron task
+
+### What was done:
+- Task 15 (Settings page): Fixed autoPush Switch component (was incorrectly using InputNumber)
+- Task 16 (Layout): Already implemented - marked passes: true
+- Task 17 (DepartmentList): Already implemented - marked passes: true
+- Task 18 (ReportList): Already implemented - marked passes: true
+- Task 19 (ASCII visualizer): Created src/engine/asciiVisualizer.ts with queue visualization functions
+- Task 20 (seasonStore persistence): Already implemented - marked passes: true
+- Task 21 (cron task): Created src/server/cron/seasonCron.ts with node-cron scheduler
+
+### Testing:
+- TypeScript compilation passes (tsc --noEmit)
+- Build succeeds (npm run build)
+
+### Notes:
+- All identified tasks marked as passes: true
+
+## 2026-05-26 - Task 25: 发布前清理（运行时数据、日志、缓存）
+
+### What was done:
+- 删除 dist/ 目录（构建产物）
+- 删除 build.log（ward-league 目录下）
+- 删除 test-output.log（运行时日志）
+- 清空 logs/ 目录（删除 push_log.json）
+- 保留 data/sample-bed-data.csv、data/sample-surgery-data.csv（演示用示例数据）
+- 保留 node_modules/（依赖目录）
+- 验证：npm install 成功，npm run build 成功（构建后再次删除 dist/）
+
+### Testing:
+- npm install：成功
+- npm run build：TypeScript 编译 + Vite 构建均成功
+- 构建后重新清理 dist/ 目录
+
+### Notes:
+- 项目已清理完毕，可直接发布到 GitHub
+- 所有 25 个任务已完成

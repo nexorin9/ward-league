@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科室运营赛季报告单 - {{deptName}}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: #f0f2f5;
+      padding: 20px;
+    }
+    .report-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .report-header {
+      background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+      color: #fff;
+      padding: 24px 32px;
+    }
+    .report-header h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .report-header .season-info {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .report-body { padding: 24px 32px; }
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .summary-card {
+      background: #fafafa;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .summary-card .value {
+      font-size: 32px;
+      font-weight: bold;
+      color: #1890ff;
+    }
+    .summary-card .label {
+      font-size: 14px;
+      color: #666;
+      margin-top: 4px;
+    }
+    .risk-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 14px;
+    }
+    .section { margin-bottom: 24px; }
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 12px;
+      padding-left: 12px;
+      border-left: 4px solid #1890ff;
+    }
+    .score-breakdown {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .score-item {
+      flex: 1;
+      background: #fafafa;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .score-item .value { font-size: 24px; font-weight: bold; }
+    .score-item .label { font-size: 12px; color: #666; margin-top: 4px; }
+    .score-item.base .value { color: #1890ff; }
+    .score-item.turnover .value { color: #52c41a; }
+    .score-item.risk .value { color: #f5222d; }
+    .chart-container {
+      background: #fafafa;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .chart-title {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 12px;
+    }
+    .chart-svg { width: 100%; height: 120px; }
+    .suggestions {
+      background: #fafafa;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .suggestion-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .suggestion-item:last-child { margin-bottom: 0; }
+    .suggestion-num {
+      width: 24px;
+      height: 24px;
+      background: #1890ff;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+    .suggestion-text { font-size: 14px; color: #333; line-height: 1.6; }
+    .report-footer {
+      background: #fafafa;
+      padding: 16px 32px;
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .report-container { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="report-container">
+    <div class="report-header">
+      <h1>🏥 科室运营赛季报告单</h1>
+      <div class="season-info">
+        {{deptName}} · {{seasonId}}（{{startDate}} 至 {{endDate}}）
+      </div>
+    </div>
+    <div class="report-body">
+      {{content}}
+    </div>
+    <div class="report-footer">
+      本报告单由 Ward-League 系统自动生成 · {{generatedAt}}
+    </div>
+  </div>
+</body>
+</html>

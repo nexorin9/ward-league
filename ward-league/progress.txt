@@ -1,0 +1,14 @@
+
+## 2026-05-26 - Task 15: 实现赛季配置页
+
+### What was done:
+- 修复 Settings.tsx 中 autoPush 字段的 Switch 组件（替换了错误的 InputNumber）
+- 添加 Switch 到 antd import
+- 修复后的配置项：autoPush 使用 Switch（布尔值），pushTime 使用 InputNumber
+
+### Testing:
+- npm run build 构建成功，无编译错误
+
+### Notes:
+- Task 15 完成标记已设置为 true
+- Task 16（实现导航栏和布局组件）已实现（Layout.tsx 已存在），标记为 passes: true
